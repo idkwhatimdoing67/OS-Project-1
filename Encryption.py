@@ -66,7 +66,6 @@ for line in sys.stdin:
     if command == "PASS":
         passkey = argument
         print("RESULT")
-        sys.stdout.flush() #Make sure immediate write
     
     # Encrypt/Decrypt will check passkey is none then make use of cipher method
     elif command == "ENCRYPT":
@@ -85,3 +84,4 @@ for line in sys.stdin:
             print(f"RESULT {plain_text}")
 
 
+    sys.stdout.flush() #Make sure immediate write
