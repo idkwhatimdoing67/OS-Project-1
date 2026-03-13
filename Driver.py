@@ -60,8 +60,14 @@ while True:
         encryption_proc.stdin.flush() # Ensure immediate write
 
         # Take response from proc
-        encryption_proc.stdout
-        break
+        response = encryption_proc.stdout.readline().strip()
+
+        # Check for response and output proper case
+        if response == "RESULTS":
+            print ("Password set successfully")
+        else:
+            print(f"Error from encryption: {response}")
+
     elif choice == '2':
         #Encrypt
         break
