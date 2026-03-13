@@ -42,4 +42,19 @@ while True:
         
     choice = input("\nSelect an option (1-5): ").strip()
 
-    
+    # if/else structure for menu, break placeholders
+    if choice == '1':
+        #Password
+        break
+    elif choice == '2':
+        #Encrypt
+        break
+    elif choice == '3':
+        #Decrypt
+        break
+    elif choice == '4':
+        #View History
+        break
+    elif choice == '5':
+        #Quit
+        break
