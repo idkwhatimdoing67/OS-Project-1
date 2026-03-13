@@ -26,7 +26,20 @@ log_file = sys.argv[1]
 # Launch logger as process
 logger_proc = subprocess.Popen(['python3','Logger.py', log_file], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
 
-#Test code
-# TEST: Send a message to the logger's input pipe
-logger_proc.stdin.write("START I wanna be a real boy\n")
-logger_proc.stdin.flush()
+# Launch encryption as process
+encryption_proc = subprocess.Popen(['python3','Encryption.py'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+# History list
+history = []
+
+# Menu
+while True:
+    print("1. Set Password")
+    print("2. Encrypt a String")
+    print("3. Decrypt a String")
+    print("4. View History")
+    print("5. Quit")
+        
+    choice = input("\nSelect an option (1-5): ").strip()
+
+    
