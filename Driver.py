@@ -47,13 +47,29 @@ while True:
         #Password
 
         '''
+        Show history list with "New input" as an option
         Get input from user
         Send to encryption proc
         Take response from proc
         Output response
         '''
-        # Get input from user
-        pwd = input("Enter password: ").strip().upper() # Input line, returns capital pass and strips extra space
+        # Show history list
+        print("History Selection")
+        for i, item in enumerate(history):
+            print(f"{i}, {item}") #Should allow us to print history and the number of the item
+        
+        # Add input item to history list
+        new_index = len(history)
+        print(f"{new_index}: Enter new password")
+
+        # Receive selection
+        pass_choice = input(f"Select a number (0-{new_index}): ").strip()
+
+        # History vs new
+        if pass_choice.isdigit() and int(pass_choice) < len(history):
+            pwd = history[int(pass_choice)]
+        else:
+            pwd = input("Enter password: ").strip().upper() # Input line, returns capital pass and strips extra space
         
         # Send to encryption proc
         encryption_proc.stdin.write(f"PASS {pwd}\n")
@@ -63,8 +79,12 @@ while True:
         response = encryption_proc.stdout.readline().strip()
 
         # Check for response and output proper case
-        if response == "RESULTS":
+        if response == "RESULT":
             print ("Password set successfully")
+
+            # Log entry/write insurance
+            logger_proc.stdin.write("PASS Password changed\n")
+            logger_proc.stdin.flush()
         else:
             print(f"Error from encryption: {response}")
 
