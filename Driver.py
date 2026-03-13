@@ -25,3 +25,8 @@ log_file = sys.argv[1]
 
 # Launch logger as process
 logger_proc = subprocess.Popen(['python3','Logger.py', log_file], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+
+#Test code
+# TEST: Send a message to the logger's input pipe
+logger_proc.stdin.write("START I wanna be a real boy\n")
+logger_proc.stdin.flush()
