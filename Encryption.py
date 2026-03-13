@@ -39,7 +39,7 @@ def cipher(text, key, decrypt = False):
         else:
             new_val = (char_val + shift) % 26
         
-        result += new_val
+        result += chr(new_val + 65) # Need to append letters not values
     
     return result
 
@@ -67,9 +67,21 @@ for line in sys.stdin:
         passkey = argument
         print("RESULT")
         sys.stdout.flush() #Make sure immediate write
-    # 
+    
+    # Encrypt/Decrypt will check passkey is none then make use of cipher method
     elif command == "ENCRYPT":
-        break
+        if passkey is None:
+            print("ERROR Password not set")
+        else:
+            cipher_text = cipher(argument, passkey, decrypt=False) #False flag for encryption
+            print(f"RESULT {cipher_text}")
+
     elif command == "DECRYPT":
-        break
+        if passkey is None:
+            print("ERROR Password not set")
+        else:
+            # Change var name for lack of confusion (or possible issues with two cipher_text)
+            plain_text = cipher(argument, passkey, decrypt=True) #Truth flag for decryption
+            print(f"RESULT {plain_text}")
+
 
