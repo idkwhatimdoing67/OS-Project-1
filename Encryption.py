@@ -15,3 +15,21 @@ Note: Important to understand commands here
 	Might see if there is a cypher package in python
 
 '''
+
+import sys # Need for stdin
+
+# Borrowing this code from Logger
+
+for line in sys.stdin:
+    cleanline = line.strip() #Cleans line first for \n
+
+    # Loop checks if the cleaned line is QUIT command before breaking
+    if cleanline == "QUIT":
+        break
+
+    # Split string into words 1 time, should leave rest of message intact, use for all whitespace
+    parts = cleanline.split(None, 1)
+
+    # Defines command and argument as first and second parts of split
+    command = parts[0]
+    argument = parts[1]
