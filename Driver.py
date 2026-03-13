@@ -16,3 +16,12 @@ Start/exit should be logged
 All strings should be encrypted and decrypted in a history that lasts for this run
 
 '''
+
+import sys
+import subprocess #Need for process functionality
+
+# Get logfile from input
+log_file = sys.argv[1]
+
+# Launch logger as process
+logger_proc = subprocess.Popen(['python3','Logger.py', log_file], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
