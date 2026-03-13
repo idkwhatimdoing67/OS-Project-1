@@ -45,6 +45,22 @@ while True:
     # if/else structure for menu, break placeholders
     if choice == '1':
         #Password
+
+        '''
+        Get input from user
+        Send to encryption proc
+        Take response from proc
+        Output response
+        '''
+        # Get input from user
+        pwd = input("Enter password: ").strip().upper() # Input line, returns capital pass and strips extra space
+        
+        # Send to encryption proc
+        encryption_proc.stdin.write(f"PASS {pwd}\n")
+        encryption_proc.stdin.flush() # Ensure immediate write
+
+        # Take response from proc
+        encryption_proc.stdout
         break
     elif choice == '2':
         #Encrypt
