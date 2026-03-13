@@ -18,8 +18,9 @@ Note: Important to understand commands here
 
 import sys # Need for stdin
 
-# Borrowing this code from Logger
+passkey = None # Initializes passkey for command usage
 
+# Borrowing this code from Logger
 for line in sys.stdin:
     cleanline = line.strip() #Cleans line first for \n
 
@@ -33,3 +34,14 @@ for line in sys.stdin:
     # Defines command and argument as first and second parts of split
     command = parts[0]
     argument = parts[1]
+
+    command.upper() # Should ensure uniformity with command inputs
+
+    # Structure for checking command input, break placeholders
+    if command == "PASS":
+        break
+    elif command == "ENCRYPT":
+        break
+    elif command == "DECRYPT":
+        break
+
