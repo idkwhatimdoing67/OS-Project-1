@@ -20,6 +20,13 @@ import sys # Need for stdin
 
 passkey = None # Initializes passkey for command usage
 
+# cipher method should handle encryption logic
+def cipher():
+    result = "" #Intialize a result we're going to append
+
+    
+    return
+
 # Borrowing this code from Logger
 for line in sys.stdin:
     cleanline = line.strip() #Cleans line first for \n
@@ -35,11 +42,16 @@ for line in sys.stdin:
     command = parts[0]
     argument = parts[1]
 
-    command.upper() # Should ensure uniformity with command inputs
+    command = command.upper() # Should ensure uniformity with command inputs
 
-    # Structure for checking command input, break placeholders
+    # Structure for checking command input
+
+    # Pass command will take the argument as updated passkey and print result
     if command == "PASS":
-        break
+        passkey = argument
+        print("RESULT")
+        sys.stdout.flush() #Make sure immediate write
+    # 
     elif command == "ENCRYPT":
         break
     elif command == "DECRYPT":
