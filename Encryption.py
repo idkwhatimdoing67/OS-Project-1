@@ -21,11 +21,27 @@ import sys # Need for stdin
 passkey = None # Initializes passkey for command usage
 
 # cipher method should handle encryption logic
-def cipher():
+# Inputs: text or argument, passkey, decryption flag (determine encrypt or decrypt)
+def cipher(text, key, decrypt = False):
     result = "" #Intialize a result we're going to append
 
+    for i in range(len(text)):
+        # Use ord to convert char to ASCII
+        char_val = ord(text[i]) - 65 #-65 removes uppercase value, treats chars like lowercase for simplicity
+
+        # Get shift value
+        key_char = key[i % len(key)]
+        shift = ord(key_char) - 65
+
+        # Apply to encryption
+        if decrypt:
+            new_val = (char_val - shift) % 26
+        else:
+            new_val = (char_val + shift) % 26
+        
+        result += new_val
     
-    return
+    return result
 
 # Borrowing this code from Logger
 for line in sys.stdin:
