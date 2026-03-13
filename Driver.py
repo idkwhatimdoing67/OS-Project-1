@@ -90,7 +90,44 @@ while True:
 
     elif choice == '2':
         #Encrypt
-        break
+
+        # Copied logic from pass for most of this
+
+        # Show history list
+        print("History Selection")
+        for i, item in enumerate(history):
+            print(f"{i}, {item}") #Should allow us to print history and the number of the item
+
+        # Add input item to history list
+        new_index = len(history)
+        print(f"{new_index}: Enter new string to encrypt")
+
+        # Receive selection
+        msg_choice = input(f"Select a number (0-{new_index}): ").strip()
+
+        # History vs new
+        if msg_choice.isdigit() and int(msg_choice) < len(history):
+            msg = history[int(msg_choice)]
+        else:
+            msg = input("Enter string: ").strip().upper() # Input line, returns capital pass and strips extra space
+
+        # Send to encryption proc
+        encryption_proc.stdin.write(f"ENCRYPT {msg}\n")
+        encryption_proc.stdin.flush() # Ensure immediate write
+
+        # Take response from proc
+        response = encryption_proc.stdout.readline().strip()
+
+        # Check for response and output proper case
+        if response == "RESULT":
+            encrypted_val = response.split(None, 1)[1] #Need to drop RESULT part of output string
+            print (f"Encrypted Result: {encrypted_val}")
+
+            # Log entry/write insurance
+            logger_proc.stdin.write("ENCRYPT {msg}\n")
+            logger_proc.stdin.flush()
+        else:
+            print(f"Error from encryption: {response}")
     elif choice == '3':
         #Decrypt
         break
