@@ -99,3 +99,11 @@ Added a \n for view history so it seperates menu options
 
 need to solve now the test log stuff, encrypt and decrypt won't send anything
 
+Turns out testlog encryption issue came from forgetting f in f string
+
+Need to copy adjustments made from encrypt to decrypt logic
+
+Adjustment copied to decrypt, log msgs work just need to adjust log to take encrypted form
+
+Ok perfect, that functionality looks good.  Might need to add a line that showcases new started history.
+

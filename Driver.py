@@ -127,7 +127,7 @@ while True:
             print (f"Encrypted Result: {encrypted_val}")
 
             # Log entry/write insurance
-            logger_proc.stdin.write("ENCRYPT {msg}\n")
+            logger_proc.stdin.write(f"ENCRYPT {encrypted_val}\n")
             logger_proc.stdin.flush()
         else:
             print(f"Error from encryption: {response}")
@@ -151,7 +151,10 @@ while True:
             msg = history[int(msg_choice)]
         else:
             msg = input("Enter string: ").strip().upper() # Input line, returns capital pass and strips extra space
-
+            # Save msg to history here
+            if msg and msg not in history:
+                history.append(msg)
+        
         # Send to encryption proc
         encryption_proc.stdin.write(f"DECRYPT {msg}\n")
         encryption_proc.stdin.flush() # Ensure immediate write
@@ -160,13 +163,15 @@ while True:
         response = encryption_proc.stdout.readline().strip()
 
         # Check for response and output proper case
-        if response == "RESULT":
+        if response.startswith("RESULT"):
             decrypted_val = response.split(None, 1)[1] #Need to drop RESULT part of output string
             print (f"Decrypted Result: {decrypted_val}")
 
             # Log entry/write insurance
-            logger_proc.stdin.write("DECRYPT {msg}\n")
+            logger_proc.stdin.write(f"DECRYPT {decrypted_val}\n")
             logger_proc.stdin.flush()
+        else:
+            print(f"Error from decryption: {response}")
     elif choice == '4':
         #View History
         print("Current History:")
