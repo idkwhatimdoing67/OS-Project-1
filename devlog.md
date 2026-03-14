@@ -49,3 +49,8 @@ The logic for password and the logic for incorporating history list took probabl
 It was, in retrospect good I had to go through this code again as I needed to add log entry code that I would've ignored the first time around plus correct RESULTS to RESULT.
 
 I'm caught up now to the Encryption logic, great part about the Password logic was that I'm pretty sure I can just paste it word for word to Encrypt/Decrypt with minimal changes.  Might break something but we'll see shortly.
+
+3/13 7:04PM
+Sent Encrypt and Decrypt changes through to commit with typos corrected there,  looking at View History right now and scratching my head before realizing this is literally just needing to iterate through a list.
+
+Overthinking the simple stuff is fun

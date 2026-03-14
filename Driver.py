@@ -166,7 +166,14 @@ while True:
             logger_proc.stdin.flush()
     elif choice == '4':
         #View History
-        break
+        print("Current History:")
+
+        if not history:
+            print("[Empty]")
+        else:
+            for i, item in enumerate(history):
+                print(f"{i}: {item}")
+
     elif choice == '5':
         #Quit
         break
