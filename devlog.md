@@ -54,3 +54,17 @@ I'm caught up now to the Encryption logic, great part about the Password logic w
 Sent Encrypt and Decrypt changes through to commit with typos corrected there,  looking at View History right now and scratching my head before realizing this is literally just needing to iterate through a list.
 
 Overthinking the simple stuff is fun
+
+3/13 7:12PM
+Quit was an awesome thing to code (like 1 function)
+
+Test error for driver, nothing functionally wrong yet but when encrypting
+    "Select a number (0-0)" should be set to "Enter a new string to encrypt"
+Need to recheck that from the paste
+
+Ok so it wasn't a replacement it was an extra string output?  Either way needs correction
+encryption worked though so I'm happy.
+
+View history worked though returned string "Error from encryption: RESULT JYDFE" so seems to be the same here where we get functionality just some misplaced outputs
+
+Note to self, don't forget to use stdin when calling writes unless you want an error

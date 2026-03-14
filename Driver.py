@@ -176,4 +176,16 @@ while True:
 
     elif choice == '5':
         #Quit
-        break
+
+        '''
+        send quit message to both
+        profit?
+        '''
+
+        # Quit msgs
+        encryption_proc.stdin.write("QUIT")
+        logger_proc.stdin.write("QUIT")
+
+        # Anytime we write we flush, need to ensure consistency
+        encryption_proc.stdin.flush()
+        logger_proc.stdin.flush()
