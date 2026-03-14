@@ -32,6 +32,9 @@ encryption_proc = subprocess.Popen(['python3','Encryption.py'], stdin=subprocess
 # History list
 history = []
 
+# Start log session msg
+logger_proc.stdin.write("START Driver_Started\n")
+
 # Menu
 while True:
     print("1. Set Password")
@@ -96,7 +99,7 @@ while True:
         # Show history list
         print("History Selection")
         for i, item in enumerate(history):
-            print(f"{i}, {item}") #Should allow us to print history and the number of the item
+            print(f"{i}: {item}") #Should allow us to print history and the number of the item
 
         # Add input item to history list
         new_index = len(history)
@@ -137,7 +140,7 @@ while True:
         # Show history list
         print("History Selection")
         for i, item in enumerate(history):
-            print(f"{i}, {item}") #Should allow us to print history and the number of the item
+            print(f"{i}: {item}") #Should allow us to print history and the number of the item
 
         # Add input item to history list
         new_index = len(history)
@@ -194,7 +197,7 @@ while True:
 
         # Quit msgs
         encryption_proc.stdin.write("QUIT\n")
-        logger_proc.stdin.write("QUIT\n")
+        logger_proc.stdin.write("QUIT Driver_exit\n")
 
         # Anytime we write we flush, need to ensure consistency
         encryption_proc.stdin.flush()

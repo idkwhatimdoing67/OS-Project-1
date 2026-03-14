@@ -107,3 +107,5 @@ Adjustment copied to decrypt, log msgs work just need to adjust log to take encr
 
 Ok perfect, that functionality looks good.  Might need to add a line that showcases new started history.
 
+Changed some outputs from 0, to 0: 
+
