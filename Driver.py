@@ -110,7 +110,10 @@ while True:
             msg = history[int(msg_choice)]
         else:
             msg = input("Enter string: ").strip().upper() # Input line, returns capital pass and strips extra space
-
+            # Save msg to history here
+            if msg and msg not in history:
+                history.append(msg)
+        
         # Send to encryption proc
         encryption_proc.stdin.write(f"ENCRYPT {msg}\n")
         encryption_proc.stdin.flush() # Ensure immediate write
@@ -119,7 +122,7 @@ while True:
         response = encryption_proc.stdout.readline().strip()
 
         # Check for response and output proper case
-        if response == "RESULT":
+        if response.startswith("RESULT"):
             encrypted_val = response.split(None, 1)[1] #Need to drop RESULT part of output string
             print (f"Encrypted Result: {encrypted_val}")
 
@@ -173,6 +176,8 @@ while True:
         else:
             for i, item in enumerate(history):
                 print(f"{i}: {item}")
+        
+        print("\n")
 
     elif choice == '5':
         #Quit
@@ -183,9 +188,17 @@ while True:
         '''
 
         # Quit msgs
-        encryption_proc.stdin.write("QUIT")
-        logger_proc.stdin.write("QUIT")
+        encryption_proc.stdin.write("QUIT\n")
+        logger_proc.stdin.write("QUIT\n")
 
         # Anytime we write we flush, need to ensure consistency
         encryption_proc.stdin.flush()
         logger_proc.stdin.flush()
+
+        encryption_proc.stdin.close()
+        logger_proc.stdin.close()
+
+        print("Shutdown success")
+        break
+
+        

@@ -68,3 +68,34 @@ encryption worked though so I'm happy.
 View history worked though returned string "Error from encryption: RESULT JYDFE" so seems to be the same here where we get functionality just some misplaced outputs
 
 Note to self, don't forget to use stdin when calling writes unless you want an error
+
+New test:
+Error from encryption might actually be from lowercase input on encryption text, nope that's not it I get that error regardless.
+
+That might be why there's no history though
+
+Flush gave another issue, I was on a syntax role today then now I'm writing write.flush() instead of just flush() booooo
+
+
+Test is complete and this one had some interesting errors, will stop to make a commit then come back here.
+
+Encryption issues seem to stem from == 'RESULT', apparently .startswith() is a method
+    This is exactly why I chose python by the way, these random methods are gold
+
+New issue, fixed encryption however we don't see it in history
+    the testlog updates however has 2026-03-13 19:28 [ENCRYPT] {msg} which I need to check (might be correct but I doubt it)
+
+Also inf loop when I try to quit
+
+Checked out encrypt and I need to actually write an append line when I try to save something to history (mind blowing)
+
+New update, closing bug might actually be because I need to write .stdin.close() which sounds silly as well in retrospect
+
+I got an error calling Quit\n (other bug I fixed, I used Quit before) i/o on closed file.  I think I might be entering twice when it's in process of closing
+
+I was right, the process was actually closed I needed to add break statement and adding output for shutdown
+
+Added a \n for view history so it seperates menu options
+
+need to solve now the test log stuff, encrypt and decrypt won't send anything
+
