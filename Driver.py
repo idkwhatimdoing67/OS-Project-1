@@ -162,7 +162,7 @@ while True:
             print (f"Decrypted Result: {decrypted_val}")
 
             # Log entry/write insurance
-            logger_proc.stdin.write("ENCRYPT {msg}\n")
+            logger_proc.stdin.write("DECRYPT {msg}\n")
             logger_proc.stdin.flush()
     elif choice == '4':
         #View History
